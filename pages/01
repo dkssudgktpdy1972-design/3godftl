@@ -1,0 +1,104 @@
+import streamlit as st
+import random
+
+st.set_page_config(
+    page_title="삼행시 짓기",
+    page_icon="✍️",
+    layout="centered"
+)
+
+# -------------------------
+# 단어 목록
+# -------------------------
+words = [
+    "방배중",
+    "스트림",
+    "컴퓨터",
+    "대한민",
+    "초콜릿",
+    "아이돌",
+    "축구공",
+    "사랑해",
+    "행복해",
+    "대한국"
+]
+
+# 세션 상태
+if "word" not in st.session_state:
+    st.session_state.word = ""
+
+# -------------------------
+# 사이드바
+# -------------------------
+page = st.sidebar.radio(
+    "페이지 선택",
+    ["1️⃣ 단어 선택", "2️⃣ 삼행시 짓기"]
+)
+
+# -------------------------
+# 페이지1
+# -------------------------
+if page == "1️⃣ 단어 선택":
+
+    st.title("🎲 삼행시 단어 선택")
+
+    st.subheader("직접 입력")
+
+    user_word = st.text_input(
+        "세 글자 단어를 입력하세요",
+        max_chars=3
+    )
+
+    if st.button("사용하기"):
+        if len(user_word) == 3:
+            st.session_state.word = user_word
+            st.success(f"'{user_word}' 선택 완료!")
+        else:
+            st.error("반드시 세 글자를 입력하세요.")
+
+    st.markdown("---")
+
+    st.subheader("🎲 무작위 단어")
+
+    if st.button("랜덤 단어 뽑기"):
+        st.session_state.word = random.choice(words)
+        st.success(f"선택된 단어 : {st.session_state.word}")
+
+# -------------------------
+# 페이지2
+# -------------------------
+elif page == "2️⃣ 삼행시 짓기":
+
+    st.title("✍️ 삼행시 짓기")
+
+    if st.session_state.word == "":
+        st.warning("먼저 페이지1에서 단어를 선택하세요.")
+
+    else:
+
+        word = st.session_state.word
+
+        st.header(f"주제 : {word}")
+
+        st.markdown("### 삼행시를 작성해보세요.")
+
+        line1 = st.text_input(f"{word[0]} :")
+        line2 = st.text_input(f"{word[1]} :")
+        line3 = st.text_input(f"{word[2]} :")
+
+        if st.button("완성하기"):
+
+            if line1 and line2 and line3:
+
+                st.success("🎉 삼행시 완성!")
+
+                st.markdown("---")
+
+                st.markdown(f"### {word}")
+
+                st.write(f"**{word[0]}** {line1}")
+                st.write(f"**{word[1]}** {line2}")
+                st.write(f"**{word[2]}** {line3}")
+
+            else:
+                st.error("세 줄을 모두 입력해주세요.")
